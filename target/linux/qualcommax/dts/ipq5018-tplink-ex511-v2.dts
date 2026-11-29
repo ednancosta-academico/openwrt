@@ -261,26 +261,31 @@
 			port@0 {
 				reg = <0>;
 				label = "wan";
+				phy-handle = <&rtl_phy0>;
 			};
 
 			port@1 {
 				reg = <1>;
 				label = "lan1";
+				phy-handle = <&rtl_phy1>;
 			};
 
 			port@2 {
 				reg = <2>;
 				label = "lan2";
+				phy-handle = <&rtl_phy2>;
 			};
 
 			port@3 {
 				reg = <3>;
 				label = "lan3";
+				phy-handle = <&rtl_phy3>;
 			};
 
 			port@4 {
 				reg = <4>;
 				label = "lan4";
+				phy-handle = <&rtl_phy4>;
 			};
 
 			port@6 {
@@ -292,6 +297,32 @@
 					speed = <1000>;
 					full-duplex;
 				};
+			};
+		};
+
+		mdio {
+			compatible = "realtek,smi-mdio";
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			rtl_phy0: ethernet-phy@0 {
+				reg = <0>;
+			};
+
+			rtl_phy1: ethernet-phy@1 {
+				reg = <1>;
+			};
+
+			rtl_phy2: ethernet-phy@2 {
+				reg = <2>;
+			};
+
+			rtl_phy3: ethernet-phy@3 {
+				reg = <3>;
+			};
+
+			rtl_phy4: ethernet-phy@4 {
+				reg = <4>;
 			};
 		};
 	};
