@@ -67,7 +67,7 @@
 
 	chosen {
 		stdout-path = "serial0:115200n8";
-		bootargs = "console=ttyMSM0,115200n8 earlyprintk panic=10";
+		bootargs = "console=ttyMSM0,115200n8 earlyprintk panic=10 coherent_pool=2M";
 	};
 
 	/*
@@ -289,7 +289,7 @@
 				phy-mode = "sgmii";
 
 				fixed-link {
-					speed = <2500>;
+					speed = <1000>;
 					full-duplex;
 				};
 			};
@@ -300,7 +300,7 @@
 &switch {
 	status = "okay";
 
-	switch_mac_mode = <MAC_MODE_SGMII_PLUS>;
+	switch_mac_mode = <MAC_MODE_SGMII_CHANNEL0>;
 
 	qcom,port_phyinfo {
 		port@1 {
@@ -311,7 +311,7 @@
 
 		port@2 {
 			port_id = <2>;
-			forced-speed = <2500>;
+			forced-speed = <1000>;
 			forced-duplex = <1>;
 		};
 	};
@@ -335,7 +335,7 @@
 	label = "cpu";
 
 	fixed-link {
-		speed = <2500>;
+		speed = <1000>;
 		full-duplex;
 	};
 };
