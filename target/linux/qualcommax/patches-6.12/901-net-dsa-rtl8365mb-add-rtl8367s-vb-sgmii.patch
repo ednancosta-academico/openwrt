@@ -39,7 +39,7 @@ Signed-off-by: Ednan Costa <ednancosta-academico@users.noreply.github.com>
  }
  
  static void rtl8365mb_phylink_mac_config(struct phylink_config *config,
-@@ -1072,6 +1088,25 @@
+@@ -1072,7 +1088,26 @@
  				port, ret);
  		return;
  	}
