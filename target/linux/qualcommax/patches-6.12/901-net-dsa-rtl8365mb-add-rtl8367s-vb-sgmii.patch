@@ -7,12 +7,9 @@ entry and wire PHY_INTERFACE_MODE_SGMII on external interface port 6.
 
 Signed-off-by: Ednan Costa <ednancosta-academico@users.noreply.github.com>
 ---
- drivers/net/dsa/realtek/rtl8365mb.c | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
-
 --- a/drivers/net/dsa/realtek/rtl8365mb.c
 +++ b/drivers/net/dsa/realtek/rtl8365mb.c
-@@ -545,6 +545,17 @@ static const struct rtl8365mb_chip_info
+@@ -545,6 +545,18 @@
  		.jam_size = ARRAY_SIZE(rtl8365mb_init_jam_8365mb_vc),
  	},
  	{
@@ -31,7 +28,7 @@ Signed-off-by: Ednan Costa <ednancosta-academico@users.noreply.github.com>
  		.name = "RTL8367RB-VB",
  		.chip_id = 0x6367,
  		.chip_ver = 0x0020,
-@@ -1046,6 +1057,10 @@ static void rtl8365mb_phylink_get_caps(s
+@@ -1046,6 +1058,10 @@
  
  	if (extint->supported_interfaces & RTL8365MB_PHY_INTERFACE_MODE_RGMII)
  		phy_interface_set_rgmii(config->supported_interfaces);
@@ -42,10 +39,11 @@ Signed-off-by: Ednan Costa <ednancosta-academico@users.noreply.github.com>
  }
  
  static void rtl8365mb_phylink_mac_config(struct phylink_config *config,
-@@ -1073,6 +1088,19 @@ static void rtl8365mb_phylink_mac_config
+@@ -1072,6 +1088,26 @@
+ 				port, ret);
  		return;
  	}
- 
++
 +	if (state->interface == PHY_INTERFACE_MODE_SGMII) {
 +		const struct rtl8365mb_extint *extint =
 +			rtl8365mb_get_port_extint(priv, port);
@@ -60,11 +58,11 @@ Signed-off-by: Ednan Costa <ednancosta-academico@users.noreply.github.com>
 +					extint->id));
 +		if (ret)
 +			dev_err(priv->dev,
-+				"failed to configure SGMII mode on port %d: %d\n",
++				"failed to configure SGMII mode on port %d: %d
++",
 +				port, ret);
 +		return;
 +	}
-+
+ 
  	/* TODO: Implement MII and RMII modes, which the RTL8365MB-VC also
  	 * supports
- 	 */
