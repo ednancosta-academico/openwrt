@@ -58,8 +58,7 @@ Signed-off-by: Ednan Costa <ednancosta-academico@users.noreply.github.com>
 +					extint->id));
 +		if (ret)
 +			dev_err(priv->dev,
-+				"failed to configure SGMII mode on port %d: %d
-+",
++				"failed to configure SGMII mode on port %d: %d\n",
 +				port, ret);
 +		return;
 +	}
